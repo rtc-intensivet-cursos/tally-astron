@@ -1318,5 +1318,11 @@
   "status": "ok",
   "em": "2026-11-30 16:33",
   "ofertas": false
+ },
+ "Eqpa1GB": {
+  "form": "Aula Aberta Intensiflix (convite por e-mail)",
+  "status": "ok",
+  "em": "2026-11-30 19:21",
+  "ofertas": true
  }
 }
