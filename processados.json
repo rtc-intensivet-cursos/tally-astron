@@ -1324,5 +1324,11 @@
   "status": "ok",
   "em": "2026-11-30 19:21",
   "ofertas": true
+ },
+ "2j2506M": {
+  "form": "Aula Aberta Intensiflix (vitrine)",
+  "status": "ok",
+  "em": "2026-12-01 09:15",
+  "ofertas": false
  }
 }
