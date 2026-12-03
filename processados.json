@@ -1330,5 +1330,11 @@
   "status": "ok",
   "em": "2026-12-01 09:15",
   "ofertas": false
+ },
+ "VpgLLaa": {
+  "form": "Aula Aberta Intensiflix (convite por e-mail)",
+  "status": "ok",
+  "em": "2026-12-03 11:12",
+  "ofertas": true
  }
 }
