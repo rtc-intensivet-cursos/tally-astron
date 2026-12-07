@@ -1360,5 +1360,11 @@
   "status": "ok",
   "em": "2026-12-07 20:00",
   "ofertas": false
+ },
+ "0VXy0WN": {
+  "form": "Aula Aberta Intensiflix (convite por e-mail)",
+  "status": "ok",
+  "em": "2026-12-07 22:24",
+  "ofertas": true
  }
 }
