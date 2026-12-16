@@ -27,6 +27,7 @@ jobs:
           TALLY_API_KEY: ${{ secrets.TALLY_API_KEY }}
           ASTRON_AM_KEY: ${{ secrets.ASTRON_AM_KEY }}
           ASTRON_AM_SECRET: ${{ secrets.ASTRON_AM_SECRET }}
+          LATAM_SENHA_CHAVE: ${{ secrets.LATAM_SENHA_CHAVE }}
         run: python tally_astron.py
       - name: Guardar a lista de inscrições já tratadas
         if: always()

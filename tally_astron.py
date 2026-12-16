@@ -129,6 +129,28 @@ def sem_dados(texto):
     return re.sub(r"\d{8,}", "<número>", texto)
 
 
+def conta_existe(club, email, cab):
+    """Só leitura: o e-mail já tem cadastro neste club? (16/12/2026, boas-vindas nossa do LATAM)"""
+    req = urllib.request.Request(
+        ASTRON + "getClubUser?" + urllib.parse.urlencode({"club_id": club, "user_id": email}),
+        method="GET", headers={"Authorization": cab, "User-Agent": "tally-astron/1.0"})
+    try:
+        r = pedir(req)
+    except RuntimeError:
+        return False
+    return bool(isinstance(r, dict) and r.get("success") and r.get("return"))
+
+
+def senha_nossa(email):
+    """Senha do cadastro novo quando o e-mail de boas-vindas é NOSSO (formulário com "boas_vindas_nossa").
+    Derivada do e-mail com a chave secreta LATAM_SENHA_CHAVE (segredo do GitHub e C:\\tally-astron\\.env):
+    o programa do PC que manda o e-mail em espanhol calcula a mesma senha, sem ela passar pelo repositório público."""
+    import hashlib, hmac
+    d = hmac.new(env("LATAM_SENHA_CHAVE").encode(), email.encode(), hashlib.sha256).digest()
+    letras = string.ascii_letters + string.digits
+    return "".join(letras[b % len(letras)] for b in d[:10])
+
+
 def senha_aleatoria():
     letras = string.ascii_letters + string.digits
     return "".join(secrets.choice(letras) for _ in range(10))
@@ -182,8 +204,13 @@ def main():
                 print(f"[simulação] {form['nome']}: inscrição {s['id']} -> plano {plano}")
                 continue
             try:
+                # formulário com e-mail de boas-vindas NOSSO (ex.: Clase abierta LATAM, em espanhol, decisão do
+                # Tiago 16/12/2026): a Astron não manda o dela (sai em português) e a senha é a calculável
+                nossa = bool(form.get("boas_vindas_nossa"))
+                ja_tinha = conta_existe(club, email, cab) if nossa else None
                 p = {"club_id": club, "name": nome, "email": email,
-                     "password": senha_aleatoria(), "send_welcome": 1}
+                     "password": senha_nossa(email) if nossa else senha_aleatoria(),
+                     "send_welcome": 0 if nossa else 1}
                 if 10 <= len(fone) <= 19:
                     p["phone"] = fone
                 astron("createClubUser", p, cab)
@@ -198,6 +225,9 @@ def main():
                     print(f"[já tinha] {form['nome']}: inscrição {s['id']} já tinha o plano")
                 feitos[s["id"]] = {"form": form["nome"], "status": "ok",
                                    "em": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}
+                if nossa:
+                    # o programa do PC manda o e-mail em espanhol; sem dados pessoais aqui (repositório público)
+                    feitos[s["id"]]["boas_vindas"] = "existente" if ja_tinha else "nova"
                 if form.get("campo_ofertas"):
                     # aceitou receber ofertas? (caixa opcional, parecer da Joana 13/11/2026);
                     # guarda só sim/não pelo id da inscrição, sem e-mail (repositório público)
