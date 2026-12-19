@@ -118,6 +118,12 @@
    "plan_id": 94722,
    "campo_ofertas": "novedades de intensivet (opcional)",
    "boas_vindas_nossa": true
+  },
+  {
+   "nome": "Aula Aberta Intensiflix (janela de saída)",
+   "id": "zEz8zR",
+   "plan_id": 94415,
+   "campo_ofertas": "mensagens no whatsapp (opcional)"
   }
  ]
 }
