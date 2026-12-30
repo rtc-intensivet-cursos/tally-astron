@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lista mais nova na hora de rodar: execucao que esperou na fila vinha com a lista velha
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,12 +36,22 @@ jobs:
         run: |
           git config user.name "tally-astron"
           git config user.email "actions@users.noreply.github.com"
-          git add processados.json || true
-          if ! git diff --cached --quiet; then
+          cp processados.json /tmp/meus.json
+          # junta a lista desta execucao com a do repositorio, em vez de rebase (que dava conflito)
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python - <<'PY'
+          import json
+          meus = json.load(open("/tmp/meus.json", encoding="utf-8"))
+          lista = json.load(open("processados.json", encoding="utf-8"))
+          for k, v in meus.items():
+              lista.setdefault(k, v)
+          json.dump(lista, open("processados.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+          PY
+            git add processados.json
+            if git diff --cached --quiet; then exit 0; fi
             git commit -q -m "Atualiza inscrições tratadas"
-            for i in 1 2 3; do
-              git pull -q --rebase && git push -q && exit 0
-              sleep 5
-            done
-            exit 1
-          fi
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

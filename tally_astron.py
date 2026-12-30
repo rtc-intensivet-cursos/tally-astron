@@ -32,7 +32,8 @@ from datetime import datetime, timezone
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 ARQ_CONFIG = os.path.join(PASTA, "config.json")
-ARQ_FEITOS = os.path.join(PASTA, "processados.json")
+# PONTE_FEITOS: usado pela reserva do PC (na_hora.py) quando o GitHub Actions trava
+ARQ_FEITOS = os.environ.get("PONTE_FEITOS") or os.path.join(PASTA, "processados.json")
 TALLY = "https://api.tally.so"
 ASTRON = "https://api.astronmembers.com.br/v1.0/"
 
