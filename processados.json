@@ -1701,5 +1701,11 @@
   "status": "ok",
   "em": "2027-01-01 15:06",
   "ofertas": false
+ },
+ "W29054P": {
+  "form": "Aula Aberta Intensiflix (janela de saída)",
+  "status": "ok",
+  "em": "2027-01-01 17:18",
+  "ofertas": true
  }
 }
