@@ -1695,5 +1695,11 @@
   "status": "ok",
   "em": "2026-12-31 22:21",
   "ofertas": true
+ },
+ "G6v1AzQ": {
+  "form": "Aula Aberta Intensiflix (janela de saída)",
+  "status": "ok",
+  "em": "2027-01-01 15:06",
+  "ofertas": false
  }
 }
